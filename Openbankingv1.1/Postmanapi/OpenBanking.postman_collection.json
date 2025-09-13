@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "OpenBanking Wallet API",
+    "_postman_id": "c2d2a3e5-9a5c-4e7d-94cd-1234567890ab",
+    "description": "Postman collection for testing the OpenBanking Wallet API (FastAPI + SQLAlchemy + JWT)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"user1\",\n  \"password\": \"pass123\"\n}"
+        },
+        "url": {
+          "raw": "http://192.168.0.107:5001/auth/signup",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["auth", "signup"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "user1", "type": "text" },
+            { "key": "password", "value": "pass123", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "http://192.168.0.107:5001/auth/login",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Get Current User (/me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://192.168.0.107:5001/me",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["me"]
+        }
+      }
+    },
+    {
+      "name": "Transfer Money",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiver_username\": \"user2\",\n  \"amount\": 200.5\n}"
+        },
+        "url": {
+          "raw": "http://192.168.0.107:5001/wallet/transfer",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["wallet", "transfer"]
+        }
+      }
+    },
+    {
+      "name": "Get Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://192.168.0.107:5001/wallet/transactions",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["wallet", "transactions"]
+        }
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://192.168.0.107:5001/healthz",
+          "protocol": "http",
+          "host": ["192.168.0.107"],
+          "port": "5001",
+          "path": ["healthz"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+pip install fastapi uvicorn
+pip install python-jose[cryptography]
+pip install sqlalchemy
+pip install pyodbc
+pip install python-multipart

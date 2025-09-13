@@ -1,0 +1,12 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Administrator\\Desktop\\Openbankingv1.1\\Run Application']
+INFO:     Uvicorn running on http://0.0.0.0:5001 (Press CTRL+C to quit)
+INFO:     Started reloader process [820] using StatReload
+ERROR:    Error loading ASGI app. Could not import module "main".
+INFO:     Will watch for changes in these directories: ['C:\\Users\\Administrator\\Desktop\\Openbankingv1.1\\Run Application']
+INFO:     Uvicorn running on http://0.0.0.0:5001 (Press CTRL+C to quit)
+INFO:     Started reloader process [6884] using StatReload
+ERROR:    Error loading ASGI app. Could not import module "main".
+^CINFO:     Will watch for changes in these directories: ['C:\\Users\\Administrator\\Desktop\\Openbankingv1.1\\Run Application']
+INFO:     Uvicorn running on http://0.0.0.0:5001 (Press CTRL+C to quit)
+INFO:     Started reloader process [4496] using StatReload
+ERROR:    Error loading ASGI app. Could not import module "main".
